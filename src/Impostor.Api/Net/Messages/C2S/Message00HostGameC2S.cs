@@ -1,4 +1,5 @@
-﻿using Impostor.Api.Innersloth;
+﻿using System;
+using Impostor.Api.Innersloth;
 
 namespace Impostor.Api.Net.Messages.C2S
 {
@@ -21,6 +22,8 @@ namespace Impostor.Api.Net.Messages.C2S
         {
             var gameOptionsData = GameOptionsData.DeserializeCreate(reader);
             reader.ReadInt32(); // crossplayFlags, not used yet
+
+            // TODO: Game Filter
 
             return gameOptionsData;
         }

@@ -362,7 +362,7 @@ namespace Impostor.Server.Net
         {
             using var message = MessageWriter.Get(MessageType.Reliable);
 
-            var games = _gameManager.FindListings((MapFlags)options.Map, options.NumImpostors, options.Keywords, this.GameVersion);
+            var games = _gameManager.FindListings((MapFlags)options.CurrentGameOptions.Map, options.CurrentGameOptions.NumImpostors, options.CurrentGameOptions.Keywords, this.GameVersion);
 
             Message16GetGameListS2C.Serialize(message, games);
 

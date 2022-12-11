@@ -11,7 +11,7 @@ namespace Impostor.Api.Net.Messages.Rpcs
 
         public static void Deserialize(IMessageReader reader, GameOptionsData gameOptionsData)
         {
-            gameOptionsData.Deserialize(reader.ReadBytesAndSize());
+            gameOptionsData.Deserialize(reader);
         }
     }
 }

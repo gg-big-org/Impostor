@@ -61,21 +61,21 @@ namespace Impostor.Server.Net.Manager
             foreach (var (_, game) in _games.Where(x =>
                 x.Value.IsPublic &&
                 x.Value.GameState == GameStates.NotStarted &&
-                x.Value.PlayerCount < x.Value.Options.MaxPlayers &&
+                x.Value.PlayerCount < x.Value.Options.CurrentGameOptions.MaxPlayers &&
                 (_compatibilityConfig.AllowVersionMixing == true || x.Value.Host?.Client.GameVersion == gameVersion)))
             {
                 // Check for options.
-                if (!map.HasFlag((MapFlags)(1 << (byte)game.Options.Map)))
+                if (!map.HasFlag((MapFlags)(1 << (byte)game.Options.CurrentGameOptions.Map)))
                 {
                     continue;
                 }
 
-                if (!language.HasFlag(game.Options.Keywords))
+                if (!language.HasFlag(game.Options.CurrentGameOptions.Keywords))
                 {
                     continue;
                 }
 
-                if (impostorCount != 0 && game.Options.NumImpostors != impostorCount)
+                if (impostorCount != 0 && game.Options.CurrentGameOptions.NumImpostors != impostorCount)
                 {
                     continue;
                 }
