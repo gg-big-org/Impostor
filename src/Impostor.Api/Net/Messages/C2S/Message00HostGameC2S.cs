@@ -23,7 +23,11 @@ namespace Impostor.Api.Net.Messages.C2S
             var gameOptionsData = GameOptionsData.DeserializeCreate(reader);
             reader.ReadInt32(); // crossplayFlags, not used yet
 
-            // TODO: Game Filter
+            var filterCount = reader.ReadPackedInt32();
+            for (var i=0; i < filterCount; i++) {
+                string filter = reader.ReadString();
+                gameOptionsData.FilterOptions.Add(filter);
+            }
 
             return gameOptionsData;
         }

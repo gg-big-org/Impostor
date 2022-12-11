@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using Impostor.Api.Net.Messages;
 
@@ -15,7 +16,12 @@ namespace Impostor.Api.Innersloth
         /// </summary>
         public byte Version { get; set; } = LatestVersion;
 
+        /// <summary>
+        ///     Gets or sets the game options of this game.
+        /// </summary>
         public IGameOptions CurrentGameOptions { get; set; } = new NormalGameOptions();
+
+        public HashSet<string> FilterOptions { get; set; } = new HashSet<string>();
 
         /// <summary>
         ///     Deserialize a packet/message to a new GameOptionsData object.
